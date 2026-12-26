@@ -11,7 +11,7 @@ Tracking pedestrians with persistent IDs: a COCO-pretrained YOLO11x detector, a 
 
 <img src="assets/demo.gif" width="760" alt="SORT and ByteTrack side by side on MOT17-02 with a running ID-switch counter">
 
-<sub>MOT17-02, frames 331–480 (validation half), same detections for both trackers. The counter is the running number of ID switches against the ground truth. I picked this crowded stretch because it shows the difference most clearly; over all sequences ByteTrack has about half the switches.</sub>
+<sub>MOT17-02, frames 331–480 (validation half), same detections for both trackers. The counter is the running number of ID switches against the ground truth. I picked this crowded stretch because the difference is easy to see; over all sequences ByteTrack has 40 % fewer switches.</sub>
 
 </div>
 
@@ -37,18 +37,18 @@ flowchart LR
 
 ## Results
 
-Validation halves of the seven MOT17 training sequences (54,042 annotated boxes). Parameters were tuned on the first halves only.
+Validation halves of the seven MOT17 training sequences (54,042 annotated boxes). Tracker parameters and the detector's NMS threshold were tuned on the first halves only.
 
 | Tracker | Detections | HOTA | AssA | MOTA | IDF1 | ID switches |
 |---|---|---|---|---|---|---|
-| SORT, paper defaults | YOLO11x | 43.9 | 50.2 | 41.9 | 49.6 | 395 |
-| SORT, tuned | YOLO11x | 48.9 | 52.9 | 43.8 | 56.4 | 512 |
-| ByteTrack, paper defaults | YOLO11x | 46.5 | 56.8 | 41.4 | 53.8 | 144 |
-| **ByteTrack, tuned** | YOLO11x | **51.1** | 56.7 | **45.7** | **59.8** | 269 |
+| SORT, paper defaults | YOLO11x | 43.9 | 50.0 | 41.8 | 49.6 | 393 |
+| SORT, tuned | YOLO11x | 50.5 | 56.2 | 44.8 | 58.7 | 360 |
+| ByteTrack, paper defaults | YOLO11x | 46.5 | 57.7 | 41.0 | 54.1 | 142 |
+| **ByteTrack, tuned** | YOLO11x | **51.9** | 58.5 | **45.6** | **60.9** | 215 |
 | SORT | public Faster R-CNN | 48.1 | 55.7 | 46.4 | 54.7 | 258 |
 | ByteTrack | public Faster R-CNN | 49.8 | 58.5 | 47.5 | 57.2 | 209 |
 
-Tuned ByteTrack beats tuned SORT on all seven sequences (by 0.8 to 4.5 HOTA) and has about half the ID switches. Both tuned trackers lower the detection threshold to 0.2, which trades extra false positives for recall; that is why the tuned SORT has more ID switches than its defaults but still scores higher. Detection is the bottleneck: DetA stays around 47 because the detector was trained on COCO, not on MOT17 or CrowdHuman like the published ByteTrack models. YOLO11x at 1280 px runs at 4.6 FPS on an M5 GPU (MPS); both trackers run at over 2,000 FPS, so the pipeline speed is set by detection. Per-sequence tables and the parameter grids are in [`reports/`](reports).
+Tuned ByteTrack beats tuned SORT by 0.8 to 3.5 HOTA on six of the seven sequences, ties on MOT17-05, and has 40 % fewer ID switches. Both tuned trackers lower the detection threshold to 0.2, which trades extra false positives for recall. The NMS threshold matters too, and more for SORT: going from an IoU of 0.7 to 0.4 removes duplicate boxes and adds 1.7 HOTA to SORT but 0.3 to ByteTrack on the tuning halves ([sweep](reports/nms_tuning.md)). Detection is the bottleneck: DetA stays around 47 because the detector was trained on COCO, not on MOT17 or CrowdHuman like the published ByteTrack models. YOLO11x at 1280 px runs at 4.6 FPS on an M5 GPU (MPS); both trackers run at over 2,000 FPS, so the pipeline speed is set by detection. Per-sequence tables and the parameter grids are in [`reports/`](reports).
 
 ### Where the errors are
 
@@ -56,15 +56,15 @@ Tuned ByteTrack beats tuned SORT on all seven sequences (by 0.8 to 4.5 HOTA) and
 
 | Box group | Boxes | SORT recall | ByteTrack recall | Covered by a detection ≥ 0.2 |
 |---|---|---|---|---|
-| Visibility < 0.2 | 11,576 | 19.9 % | 20.2 % | 38.0 % |
-| Visibility ≥ 0.8 | 20,961 | 93.5 % | 92.8 % | 95.6 % |
-| Overlap with another person > 0.3 IoU | 16,853 | 48.4 % | 50.2 % | 68.2 % |
+| Visibility < 0.2 | 11,576 | 17.4 % | 20.2 % | 37.4 % |
+| Visibility ≥ 0.8 | 20,961 | 93.4 % | 92.3 % | 95.5 % |
+| Overlap with another person > 0.3 IoU | 16,853 | 46.5 % | 48.1 % | 67.2 % |
 
-- Heavily occluded people are the main source of misses. Even the detector only covers 38 % of them, and the trackers recover about half of that.
-- In crowds the trackers lose recall the detector still has: 18 to 20 points between "a detection exists" and "the tracker reported it". Boxes in a crowd compete for the same track during matching.
-- ByteTrack has fewer ID switches in every visibility bin. Direct swaps between neighbours drop from 161 to 68. Identities lost after more than 30 unmatched frames barely change (56 vs 42): a motion-only tracker has nothing to recognise a person by once the track buffer runs out.
+- Heavily occluded people are the main source of misses. Even the detector only covers 37 % of them, and the trackers recover about half of that.
+- In crowds the trackers lose recall the detector still has: 19 to 21 points between "a detection exists" and "the tracker reported it". Boxes in a crowd compete for the same track during matching.
+- ByteTrack has fewer ID switches in every visibility bin. Direct swaps between neighbours drop from 72 to 28. Identities lost after more than 30 unmatched frames change much less (49 vs 37): a motion-only tracker has nothing to recognise a person by once the track buffer runs out.
 
-Danger-zone alerts on the three static-camera sequences (a fixed zone in the lower middle of the image, one alert per person who stays at least 1 s): of 27 real visits, SORT raised 22 correct alerts and 5 duplicates, ByteTrack 21 correct and 3 duplicates. With so few visits that difference is within noise; the [full table](reports/zone_alerts.md) also lists false and missed alerts.
+Danger-zone alerts on the three static-camera sequences (a fixed zone in the lower middle of the image, one alert per person who stays at least 1 s): of 27 real visits, both trackers raised 21 correct alerts, with 4 duplicates for SORT and 2 for ByteTrack. With so few visits that difference is within noise; the [full table](reports/zone_alerts.md) also lists false and missed alerts.
 
 ## Getting started
 
@@ -77,6 +77,7 @@ mot-download               # MOT17 (5.9 GB) from motchallenge.net, resumable; ex
 mot-check                  # per-sequence statistics -> reports/dataset_stats.md
 uv pip install -e ".[detect,eval]"
 mot-detect                 # YOLO11x person boxes for every frame, cached in outputs/
+mot-nms detect && mot-nms tune   # optional: NMS threshold sweep -> reports/nms_tuning.md
 mot-experiments tune       # parameter grid on the first halves -> reports/tuning.md
 mot-experiments val        # SORT vs ByteTrack on the second halves -> reports/results_val.md
 mot-analyse                # error breakdown -> reports/error_analysis.md
@@ -103,6 +104,7 @@ src/mot_track/
   track.py          run a tracker over cached detections
   evaluate.py       TrackEval wrapper (HOTA, CLEAR, Identity) on split halves
   experiments.py    parameter search and validation runs
+  nms_sweep.py      NMS threshold search, one detector pass for all thresholds
   analysis.py       CLEAR matching per box, breakdown by visibility, size, crowding
   zones.py          per-identity danger-zone alerts scored against ground truth
   demo.py           side-by-side video and GIF with an ID-switch counter
@@ -119,8 +121,9 @@ assets/demo.gif
 | Split every training sequence in half (tune / validate) | MOT17 test labels are private. Tuning and reporting on the same frames would overstate both trackers. |
 | One Kalman filter and matcher for both trackers | Isolates the effect of ByteTrack's two-round association. |
 | COCO-pretrained detector, no fine-tuning | Shows what tracking adds on top of an off-the-shelf detector; also reported with the public MOT17 detections for comparison. |
+| One NMS threshold (IoU 0.4) for both trackers | They must see the same boxes to be comparable, so it is chosen by the mean HOTA of the two on the tuning halves. |
 | HOTA as the tuning target | MOTA mostly rewards detection and IDF1 mostly association; HOTA balances both. |
-| Own CLEAR matcher for the error analysis | TrackEval only reports totals. Re-matching per box reproduces TrackEval's totals (512 / 269 ID switches, 60.4 % / 61.1 % recall), so the breakdown adds up to the reported numbers. |
+| Own CLEAR matcher for the error analysis | TrackEval only reports totals. Re-matching per box reproduces TrackEval's totals (360 / 215 ID switches, 59.8 % / 60.3 % recall), so the breakdown adds up to the reported numbers. |
 
 ## Limitations and future work
 
