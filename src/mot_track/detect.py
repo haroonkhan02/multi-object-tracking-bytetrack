@@ -19,7 +19,7 @@ from .dataset import Sequence, list_sequences
 
 PERSON = 0  # COCO class id
 # Set explicitly because the ultralytics defaults change between releases (IoU 0.7 became 0.5).
-# A lower NMS threshold removes people who overlap in a crowd.
+# A lower NMS threshold drops more overlapping boxes: duplicates, but also real neighbours.
 NMS_IOU = 0.7
 MAX_DET = 300
 DET_COLUMNS = ("frame", "x", "y", "w", "h", "score")
