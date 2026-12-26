@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from mot_track.detect import boxes_from_result, detect_sequence
+from mot_track.detect import MAX_DET, NMS_IOU, boxes_from_result, detect_sequence
 
 
 class _Arr:
@@ -42,4 +42,4 @@ def test_detect_sequence_sets_nms_explicitly():
     seq = SimpleNamespace(frames=lambda: iter([(1, None), (2, None)]))
     rows, _ = detect_sequence(FakeModel(), seq, imgsz=1280, conf=0.05, device="cpu")
     assert rows[:, 0].tolist() == [1, 2]
-    assert all(c["iou"] == 0.7 and c["max_det"] == 300 for c in calls)
+    assert all(c["iou"] == NMS_IOU and c["max_det"] == MAX_DET for c in calls)

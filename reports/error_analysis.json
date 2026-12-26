@@ -4,61 +4,61 @@
    "lo": 0.0,
    "hi": 0.2,
    "boxes": 11576,
-   "recall SORT, tuned": 0.19929163787145818,
-   "IDSW/1k SORT, tuned": 13.562543192812717,
-   "recall ByteTrack, tuned": 0.20162404975812026,
-   "IDSW/1k ByteTrack, tuned": 9.070490670352454,
-   "recall dets >= 0.2": 0.3801831375259157,
-   "recall dets >= 0.1": 0.4180200414651002,
-   "recall any det": 0.44834139599170697
+   "recall SORT, tuned": 0.17380787836903938,
+   "IDSW/1k SORT, tuned": 11.143745680718729,
+   "recall ByteTrack, tuned": 0.20188320663441603,
+   "IDSW/1k ByteTrack, tuned": 7.86109191430546,
+   "recall dets >= 0.2": 0.3736178299930891,
+   "recall dets >= 0.1": 0.402643400138217,
+   "recall any det": 0.42242570836212856
   },
   {
    "lo": 0.2,
    "hi": 0.4,
    "boxes": 8584,
-   "recall SORT, tuned": 0.2702702702702703,
-   "IDSW/1k SORT, tuned": 8.387698042870456,
-   "recall ByteTrack, tuned": 0.30719944082013045,
-   "IDSW/1k ByteTrack, tuned": 5.009319664492078,
-   "recall dets >= 0.2": 0.36987418452935694,
-   "recall dets >= 0.1": 0.4374417520969245,
-   "recall any det": 0.48112767940354145
+   "recall SORT, tuned": 0.2587371854613234,
+   "IDSW/1k SORT, tuned": 6.174277726001864,
+   "recall ByteTrack, tuned": 0.2958993476234856,
+   "IDSW/1k ByteTrack, tuned": 3.8443616029822927,
+   "recall dets >= 0.2": 0.36183597390493943,
+   "recall dets >= 0.1": 0.41996738117427773,
+   "recall any det": 0.445712954333644
   },
   {
    "lo": 0.4,
    "hi": 0.6,
    "boxes": 6951,
-   "recall SORT, tuned": 0.536181844338944,
-   "IDSW/1k SORT, tuned": 11.07754279959718,
-   "recall ByteTrack, tuned": 0.5530139548266436,
-   "IDSW/1k ByteTrack, tuned": 5.754567688102432,
-   "recall dets >= 0.2": 0.5885484103006762,
-   "recall dets >= 0.1": 0.6601927780175514,
-   "recall any det": 0.682923320385556
+   "recall SORT, tuned": 0.5399223133362107,
+   "IDSW/1k SORT, tuned": 7.624802186735722,
+   "recall ByteTrack, tuned": 0.5225147460797007,
+   "IDSW/1k ByteTrack, tuned": 5.322975111494749,
+   "recall dets >= 0.2": 0.5827938426125737,
+   "recall dets >= 0.1": 0.6494029636023594,
+   "recall any det": 0.6678175802042872
   },
   {
    "lo": 0.6,
    "hi": 0.8,
    "boxes": 5970,
-   "recall SORT, tuned": 0.7835845896147404,
-   "IDSW/1k SORT, tuned": 11.557788944723619,
-   "recall ByteTrack, tuned": 0.800502512562814,
-   "IDSW/1k ByteTrack, tuned": 3.3500837520938025,
-   "recall dets >= 0.2": 0.8346733668341708,
-   "recall dets >= 0.1": 0.8943048576214405,
-   "recall any det": 0.9155778894472362
+   "recall SORT, tuned": 0.7958123953098828,
+   "IDSW/1k SORT, tuned": 7.5376884422110555,
+   "recall ByteTrack, tuned": 0.7907872696817421,
+   "IDSW/1k ByteTrack, tuned": 3.0150753768844223,
+   "recall dets >= 0.2": 0.831323283082077,
+   "recall dets >= 0.1": 0.8879396984924623,
+   "recall any det": 0.9067001675041876
   },
   {
    "lo": 0.8,
    "hi": 1.01,
    "boxes": 20961,
-   "recall SORT, tuned": 0.9354992605314632,
-   "IDSW/1k SORT, tuned": 6.5359477124183005,
-   "recall ByteTrack, tuned": 0.9275797910405038,
-   "IDSW/1k ByteTrack, tuned": 2.9101664996899004,
-   "recall dets >= 0.2": 0.9562520872095797,
-   "recall dets >= 0.1": 0.9674156767329803,
-   "recall any det": 0.9721387338390344
+   "recall SORT, tuned": 0.9342111540479939,
+   "IDSW/1k SORT, tuned": 3.8166118028720004,
+   "recall ByteTrack, tuned": 0.9234769333524164,
+   "IDSW/1k ByteTrack, tuned": 1.7174753112924002,
+   "recall dets >= 0.2": 0.9554410572014694,
+   "recall dets >= 0.1": 0.9657459090692238,
+   "recall any det": 0.969944182052383
   }
  ],
  "height": [
@@ -66,49 +66,49 @@
    "lo": 0,
    "hi": 50,
    "boxes": 1636,
-   "recall SORT, tuned": 0.30745721271393645,
-   "IDSW/1k SORT, tuned": 22.616136919315405,
-   "recall ByteTrack, tuned": 0.3117359413202934,
+   "recall SORT, tuned": 0.308679706601467,
+   "IDSW/1k SORT, tuned": 15.89242053789731,
+   "recall ByteTrack, tuned": 0.3099022004889976,
    "IDSW/1k ByteTrack, tuned": 9.168704156479217,
-   "recall dets >= 0.2": 0.3973105134474328,
-   "recall dets >= 0.1": 0.44254278728606355,
-   "recall any det": 0.4737163814180929
+   "recall dets >= 0.2": 0.3960880195599022,
+   "recall dets >= 0.1": 0.4388753056234719,
+   "recall any det": 0.4639364303178484
   },
   {
    "lo": 50,
    "hi": 100,
    "boxes": 7613,
-   "recall SORT, tuned": 0.47208721923026403,
-   "IDSW/1k SORT, tuned": 17.601471167739394,
-   "recall ByteTrack, tuned": 0.46998555103113093,
-   "IDSW/1k ByteTrack, tuned": 9.06344410876133,
-   "recall dets >= 0.2": 0.577958754761592,
-   "recall dets >= 0.1": 0.6211743071062656,
-   "recall any det": 0.6586102719033232
+   "recall SORT, tuned": 0.47037961381846843,
+   "IDSW/1k SORT, tuned": 13.792197556810718,
+   "recall ByteTrack, tuned": 0.46657034020753974,
+   "IDSW/1k ByteTrack, tuned": 8.143964271640614,
+   "recall dets >= 0.2": 0.5769079206620255,
+   "recall dets >= 0.1": 0.613030342834625,
+   "recall any det": 0.640220675160909
   },
   {
    "lo": 100,
    "hi": 200,
    "boxes": 27204,
-   "recall SORT, tuned": 0.5535215409498603,
-   "IDSW/1k SORT, tuned": 6.910748419350096,
-   "recall ByteTrack, tuned": 0.5663505366857815,
-   "IDSW/1k ByteTrack, tuned": 3.34509630936627,
-   "recall dets >= 0.2": 0.6377370974856639,
-   "recall dets >= 0.1": 0.6953021614468461,
-   "recall any det": 0.7194162623143655
+   "recall SORT, tuned": 0.5465372739303044,
+   "IDSW/1k SORT, tuned": 4.815468313483311,
+   "recall ByteTrack, tuned": 0.5557638582561388,
+   "IDSW/1k ByteTrack, tuned": 2.5363917071018967,
+   "recall dets >= 0.2": 0.6339141302749596,
+   "recall dets >= 0.1": 0.687362152624614,
+   "recall any det": 0.704822820173504
   },
   {
    "lo": 200,
    "hi": 10000,
    "boxes": 17589,
-   "recall SORT, tuned": 0.766729205753596,
-   "IDSW/1k SORT, tuned": 8.698618454716016,
-   "recall ByteTrack, tuned": 0.7699130138154529,
-   "IDSW/1k ByteTrack, tuned": 5.344249246688271,
-   "recall dets >= 0.2": 0.8127238615043493,
-   "recall dets >= 0.1": 0.8205128205128205,
-   "recall any det": 0.827221558928876
+   "recall SORT, tuned": 0.7598499061913696,
+   "IDSW/1k SORT, tuned": 5.5716641082494744,
+   "recall ByteTrack, tuned": 0.7623514696685428,
+   "IDSW/1k ByteTrack, tuned": 3.9229063619307523,
+   "recall dets >= 0.2": 0.8065836602421969,
+   "recall dets >= 0.1": 0.8095969071578828,
+   "recall any det": 0.8127238615043493
   }
  ],
  "overlap": [
@@ -116,63 +116,63 @@
    "lo": -1.0,
    "hi": 1e-09,
    "boxes": 12976,
-   "recall SORT, tuned": 0.6609124537607891,
-   "IDSW/1k SORT, tuned": 4.084463625154131,
-   "recall ByteTrack, tuned": 0.6588316892725031,
+   "recall SORT, tuned": 0.6617601726263872,
+   "IDSW/1k SORT, tuned": 3.313810110974106,
+   "recall ByteTrack, tuned": 0.658523427866831,
    "IDSW/1k ByteTrack, tuned": 1.0789149198520345,
-   "recall dets >= 0.2": 0.6757860665844636,
-   "recall dets >= 0.1": 0.7079993834771886,
-   "recall any det": 0.721562885326757
+   "recall dets >= 0.2": 0.6755548705302096,
+   "recall dets >= 0.1": 0.7059956843403206,
+   "recall any det": 0.718249075215783
   },
   {
    "lo": 1e-09,
    "hi": 0.1,
    "boxes": 10007,
-   "recall SORT, tuned": 0.6638353152793045,
-   "IDSW/1k SORT, tuned": 8.693914260017987,
-   "recall ByteTrack, tuned": 0.6667332866993105,
-   "IDSW/1k ByteTrack, tuned": 4.496852203457579,
-   "recall dets >= 0.2": 0.6867192964924553,
-   "recall dets >= 0.1": 0.7200959328470071,
-   "recall any det": 0.7382832017587688
+   "recall SORT, tuned": 0.6632357349855101,
+   "IDSW/1k SORT, tuned": 5.596082742080544,
+   "recall ByteTrack, tuned": 0.6621365044468872,
+   "IDSW/1k ByteTrack, tuned": 3.697411811731788,
+   "recall dets >= 0.2": 0.684620765464175,
+   "recall dets >= 0.1": 0.7156990106925153,
+   "recall any det": 0.7304886579394424
   },
   {
    "lo": 0.1,
    "hi": 0.3,
    "boxes": 14206,
-   "recall SORT, tuned": 0.6519780374489652,
-   "IDSW/1k SORT, tuned": 12.248345769393215,
-   "recall ByteTrack, tuned": 0.6581726031254399,
-   "IDSW/1k ByteTrack, tuned": 6.616922427143461,
-   "recall dets >= 0.2": 0.6728143038152893,
-   "recall dets >= 0.1": 0.7063212727016753,
-   "recall any det": 0.7280022525693369
+   "recall SORT, tuned": 0.6517668590736309,
+   "IDSW/1k SORT, tuned": 8.728706180487118,
+   "recall ByteTrack, tuned": 0.6556384626214276,
+   "IDSW/1k ByteTrack, tuned": 4.9274954244685345,
+   "recall dets >= 0.2": 0.6702801633112769,
+   "recall dets >= 0.1": 0.6977333521047445,
+   "recall any det": 0.7128678023370407
   },
   {
    "lo": 0.3,
    "hi": 1.01,
    "boxes": 16853,
-   "recall SORT, tuned": 0.484186791669139,
-   "IDSW/1k SORT, tuned": 11.748650091971756,
-   "recall ByteTrack, tuned": 0.5023437963567318,
-   "IDSW/1k ByteTrack, tuned": 6.883047528629917,
-   "recall dets >= 0.2": 0.6820744081172492,
-   "recall dets >= 0.1": 0.7341719575149825,
-   "recall any det": 0.7605174152969798
+   "recall SORT, tuned": 0.46496172788227613,
+   "IDSW/1k SORT, tuned": 8.129116477778437,
+   "recall ByteTrack, tuned": 0.4807452679048241,
+   "IDSW/1k ByteTrack, tuned": 5.577641962855278,
+   "recall dets >= 0.2": 0.6724618762238177,
+   "recall dets >= 0.1": 0.7173203583931644,
+   "recall any det": 0.7325105322494512
   }
  ],
  "switch_gaps": {
   "SORT, tuned": {
-   "0": 161,
-   "1-10": 193,
-   "11-30": 102,
-   "31+": 56
+   "0": 72,
+   "1-10": 135,
+   "11-30": 104,
+   "31+": 49
   },
   "ByteTrack, tuned": {
-   "0": 68,
-   "1-10": 88,
-   "11-30": 71,
-   "31+": 42
+   "0": 28,
+   "1-10": 77,
+   "11-30": 73,
+   "31+": 37
   }
  },
  "sequences": [
@@ -182,8 +182,8 @@
    "boxes": 9913,
    "mean overlap": 0.31795303571598893,
    "share vis < 0.4": 0.6020377282356502,
-   "IDSW SORT, tuned": 106,
-   "IDSW ByteTrack, tuned": 58
+   "IDSW SORT, tuned": 82,
+   "IDSW ByteTrack, tuned": 52
   },
   {
    "seq": "MOT17-04",
@@ -191,8 +191,8 @@
    "boxes": 24226,
    "mean overlap": 0.19840041591686688,
    "share vis < 0.4": 0.35395855692231487,
-   "IDSW SORT, tuned": 71,
-   "IDSW ByteTrack, tuned": 32
+   "IDSW SORT, tuned": 35,
+   "IDSW ByteTrack, tuned": 19
   },
   {
    "seq": "MOT17-05",
@@ -200,8 +200,8 @@
    "boxes": 3363,
    "mean overlap": 0.17805088843382708,
    "share vis < 0.4": 0.3687184061849539,
-   "IDSW SORT, tuned": 96,
-   "IDSW ByteTrack, tuned": 56
+   "IDSW SORT, tuned": 63,
+   "IDSW ByteTrack, tuned": 41
   },
   {
    "seq": "MOT17-09",
@@ -209,7 +209,7 @@
    "boxes": 2892,
    "mean overlap": 0.35143155682107075,
    "share vis < 0.4": 0.3917704011065007,
-   "IDSW SORT, tuned": 31,
+   "IDSW SORT, tuned": 24,
    "IDSW ByteTrack, tuned": 23
   },
   {
@@ -218,8 +218,8 @@
    "boxes": 5946,
    "mean overlap": 0.1549176403216399,
    "share vis < 0.4": 0.21426168853010427,
-   "IDSW SORT, tuned": 113,
-   "IDSW ByteTrack, tuned": 58
+   "IDSW SORT, tuned": 83,
+   "IDSW ByteTrack, tuned": 51
   },
   {
    "seq": "MOT17-11",
@@ -227,8 +227,8 @@
    "boxes": 4527,
    "mean overlap": 0.1752704818247761,
    "share vis < 0.4": 0.30991826816876517,
-   "IDSW SORT, tuned": 33,
-   "IDSW ByteTrack, tuned": 20
+   "IDSW SORT, tuned": 26,
+   "IDSW ByteTrack, tuned": 15
   },
   {
    "seq": "MOT17-13",
@@ -236,18 +236,18 @@
    "boxes": 3175,
    "mean overlap": 0.14798781704154454,
    "share vis < 0.4": 0.17858267716535434,
-   "IDSW SORT, tuned": 62,
-   "IDSW ByteTrack, tuned": 22
+   "IDSW SORT, tuned": 47,
+   "IDSW ByteTrack, tuned": 14
   }
  ],
  "totals": {
   "SORT, tuned": {
-   "recall": 0.6039931904814774,
-   "IDSW": 512
+   "recall": 0.5980348617741756,
+   "IDSW": 360
   },
   "ByteTrack, tuned": {
-   "recall": 0.6113208245438733,
-   "IDSW": 269
+   "recall": 0.602993967654787,
+   "IDSW": 215
   }
  },
  "boxes": 54042

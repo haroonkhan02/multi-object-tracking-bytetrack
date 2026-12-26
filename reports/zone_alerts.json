@@ -3,34 +3,34 @@
   "SORT, tuned": {
    "visits": 10,
    "alerts": 12,
-   "correct": 8,
+   "correct": 7,
    "duplicate": 2,
-   "false": 2,
-   "missed": 2
+   "false": 3,
+   "missed": 3
   },
   "ByteTrack, tuned": {
    "visits": 10,
-   "alerts": 12,
+   "alerts": 11,
    "correct": 7,
    "duplicate": 1,
-   "false": 4,
+   "false": 3,
    "missed": 3
   }
  },
  "MOT17-04": {
   "SORT, tuned": {
    "visits": 8,
-   "alerts": 14,
+   "alerts": 10,
    "correct": 7,
-   "duplicate": 3,
-   "false": 4,
+   "duplicate": 2,
+   "false": 1,
    "missed": 1
   },
   "ByteTrack, tuned": {
    "visits": 8,
-   "alerts": 10,
+   "alerts": 9,
    "correct": 7,
-   "duplicate": 2,
+   "duplicate": 1,
    "false": 1,
    "missed": 1
   }

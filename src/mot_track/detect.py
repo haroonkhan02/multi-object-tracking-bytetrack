@@ -20,7 +20,8 @@ from .dataset import Sequence, list_sequences
 PERSON = 0  # COCO class id
 # Set explicitly because the ultralytics defaults change between releases (IoU 0.7 became 0.5).
 # A lower NMS threshold drops more overlapping boxes: duplicates, but also real neighbours.
-NMS_IOU = 0.7
+# 0.4 was chosen on the tune halves, see reports/nms_tuning.md.
+NMS_IOU = 0.4
 MAX_DET = 300
 DET_COLUMNS = ("frame", "x", "y", "w", "h", "score")
 

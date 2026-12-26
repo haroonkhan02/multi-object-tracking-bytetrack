@@ -4,11 +4,11 @@ Zone: image fractions x 0.3-0.7, y 0.55-1.0 (lower middle). An alert fires once 
 
 | tracker | sequence | visits | alerts | correct | duplicate | false | missed |
 |---|---|---|---|---|---|---|---|
-| SORT, tuned | MOT17-02 | 10 | 12 | 8 | 2 | 2 | 2 |
-| SORT, tuned | MOT17-04 | 8 | 14 | 7 | 3 | 4 | 1 |
+| SORT, tuned | MOT17-02 | 10 | 12 | 7 | 2 | 3 | 3 |
+| SORT, tuned | MOT17-04 | 8 | 10 | 7 | 2 | 1 | 1 |
 | SORT, tuned | MOT17-09 | 9 | 8 | 7 | 0 | 1 | 2 |
-| SORT, tuned | total | 27 | 34 | 22 | 5 | 7 | 5 |
-| ByteTrack, tuned | MOT17-02 | 10 | 12 | 7 | 1 | 4 | 3 |
-| ByteTrack, tuned | MOT17-04 | 8 | 10 | 7 | 2 | 1 | 1 |
+| SORT, tuned | total | 27 | 30 | 21 | 4 | 5 | 6 |
+| ByteTrack, tuned | MOT17-02 | 10 | 11 | 7 | 1 | 3 | 3 |
+| ByteTrack, tuned | MOT17-04 | 8 | 9 | 7 | 1 | 1 | 1 |
 | ByteTrack, tuned | MOT17-09 | 9 | 12 | 7 | 0 | 5 | 2 |
-| ByteTrack, tuned | total | 27 | 34 | 21 | 3 | 10 | 6 |
+| ByteTrack, tuned | total | 27 | 32 | 21 | 2 | 9 | 6 |
