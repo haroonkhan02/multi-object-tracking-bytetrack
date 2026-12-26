@@ -9,7 +9,7 @@ description = "Multi-object tracking by detection: YOLO detections, a Kalman-fil
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Muhammad Haroon Khan" }]
-requires-python = ">=3.10,<3.13"
+requires-python = ">=3.10,<3.14"
 dependencies = [
     "numpy>=1.26",
     "scipy>=1.11",

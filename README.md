@@ -5,7 +5,7 @@
 Tracking pedestrians with persistent IDs: a COCO-pretrained YOLO11x detector, a Kalman filter with Hungarian matching, and two association strategies (SORT and ByteTrack), scored on MOT17 with HOTA, MOTA and IDF1.
 
 [![CI](https://github.com/haroonkhan02/multi-object-tracking-bytetrack/actions/workflows/ci.yml/badge.svg)](https://github.com/haroonkhan02/multi-object-tracking-bytetrack/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
+![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
 ![Metrics](https://img.shields.io/badge/eval-TrackEval-orange)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
