@@ -18,6 +18,10 @@ from .config import MODELS_DIR, OUTPUTS_DIR
 from .dataset import Sequence, list_sequences
 
 PERSON = 0  # COCO class id
+# Set explicitly because the ultralytics defaults change between releases (IoU 0.7 became 0.5).
+# A lower NMS threshold removes people who overlap in a crowd.
+NMS_IOU = 0.7
+MAX_DET = 300
 DET_COLUMNS = ("frame", "x", "y", "w", "h", "score")
 
 
@@ -63,7 +67,14 @@ def detect_sequence(model, seq: Sequence, imgsz: int, conf: float, device: str) 
     for frame, img in seq.frames():
         start = time.perf_counter()
         result = model.predict(
-            img, imgsz=imgsz, conf=conf, classes=[PERSON], device=device, verbose=False
+            img,
+            imgsz=imgsz,
+            conf=conf,
+            iou=NMS_IOU,
+            max_det=MAX_DET,
+            classes=[PERSON],
+            device=device,
+            verbose=False,
         )[0]
         seconds += time.perf_counter() - start
         rows.append(boxes_from_result(result, frame))

@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from mot_track.detect import boxes_from_result
+from mot_track.detect import boxes_from_result, detect_sequence
 
 
 class _Arr:
@@ -27,3 +27,19 @@ def test_boxes_from_result_converts_xyxy_to_xywh_rows():
 def test_boxes_from_result_empty():
     boxes = SimpleNamespace(xyxy=_Arr(np.zeros((0, 4))), conf=_Arr([]))
     assert boxes_from_result(SimpleNamespace(boxes=boxes), frame=1).shape == (0, 6)
+
+
+def test_detect_sequence_sets_nms_explicitly():
+    """The cached boxes must not depend on the defaults of the installed ultralytics."""
+    calls = []
+
+    class FakeModel:
+        def predict(self, img, **kwargs):
+            calls.append(kwargs)
+            boxes = SimpleNamespace(xyxy=_Arr([[10, 20, 30, 60]]), conf=_Arr([0.9]))
+            return [SimpleNamespace(boxes=boxes)]
+
+    seq = SimpleNamespace(frames=lambda: iter([(1, None), (2, None)]))
+    rows, _ = detect_sequence(FakeModel(), seq, imgsz=1280, conf=0.05, device="cpu")
+    assert rows[:, 0].tolist() == [1, 2]
+    assert all(c["iou"] == 0.7 and c["max_det"] == 300 for c in calls)
