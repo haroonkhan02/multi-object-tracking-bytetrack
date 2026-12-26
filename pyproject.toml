@@ -30,6 +30,7 @@ dev = ["pytest>=8", "ruff>=0.6"]
 mot-download = "mot_track.download:main"
 mot-check = "mot_track.dataset_stats:main"
 mot-detect = "mot_track.detect:main"
+mot-nms = "mot_track.nms_sweep:main"
 mot-track = "mot_track.track:main"
 mot-experiments = "mot_track.experiments:main"
 mot-analyse = "mot_track.analysis:main"

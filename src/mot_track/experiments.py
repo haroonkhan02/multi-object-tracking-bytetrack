@@ -71,17 +71,26 @@ def header(first: list[str]) -> str:
     return "| " + " | ".join(cols) + " |\n|" + "---|" * len(cols)
 
 
-def tune() -> dict:
-    configs = {}
-    for p in grid(SORT_GRID):
-        configs[run_name("sort", p)] = ("sort", DETS, p)
+def search_space(dets: str) -> dict[str, tuple[str, str, dict]]:
+    """Every grid point of both trackers on one set of detections."""
+    configs = {run_name("sort", p): ("sort", dets, p) for p in grid(SORT_GRID)}
     for p in grid(BYTE_GRID):
-        configs[run_name("byte", p)] = ("bytetrack", DETS, byte_params(p))
-    results = run_configs(configs, "tune", "tune")
+        configs[run_name("byte", p)] = ("bytetrack", dets, byte_params(p))
+    return configs
+
+
+def best_runs(results: dict) -> dict[str, str]:
+    """Name of the run with the highest HOTA for each tracker."""
     best = {}
     for tracker in ("sort", "bytetrack"):
-        mine = {k: v for k, v in results.items() if v["tracker"] == tracker}
-        best[tracker] = max(mine, key=lambda k: mine[k]["combined"]["HOTA"])
+        mine = [k for k, r in results.items() if r["tracker"] == tracker]
+        best[tracker] = max(mine, key=lambda k: results[k]["combined"]["HOTA"])
+    return best
+
+
+def tune() -> dict:
+    results = run_configs(search_space(DETS), "tune", "tune")
+    best = best_runs(results)
     # Per-sequence numbers of every grid point would make the file huge; keep the totals.
     runs = {k: {f: v for f, v in r.items() if f != "per_seq"} for k, r in results.items()}
     payload = {"best": {t: results[k]["params"] for t, k in best.items()}, "runs": runs}

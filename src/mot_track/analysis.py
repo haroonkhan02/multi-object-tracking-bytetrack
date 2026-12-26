@@ -323,3 +323,7 @@ def main(argv: list[str] | None = None) -> None:
     plot(s, REPORTS_DIR / "figures" / "error_analysis.png")
     for c, t in s["totals"].items():
         print(f"{c}: recall {100 * t['recall']:.1f} %, IDSW {t['IDSW']}")
+
+
+if __name__ == "__main__":
+    main()
